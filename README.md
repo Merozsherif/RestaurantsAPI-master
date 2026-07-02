@@ -71,7 +71,7 @@ Request → Controller → MediatR → Command/Query Handler → Repository → 
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/restaurant-api.git
+[git clone https://github.com/your-username/restaurant-api.git](https://github.com/Merozsherif/RestaurantsAPI-master.git)
 cd restaurant-api
 ```
 
@@ -204,3 +204,10 @@ RestaurantAPI/
 | `Owner` | Manage only their own restaurants |
 
 
+## 📧 Contact
+
+- **Email**: Marwansher3@gmail.com
+- **GitHub**: [@Merozsherif](https://github.com/Merozsherif)
+- **LinkedIn**: [Marwan Sherif](https://www.linkedin.com/in/marwan-sherif-518601252/)
+
+⭐ **If you like this project, don't forget to give it a star on GitHub!** ⭐
