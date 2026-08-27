@@ -9,8 +9,8 @@ using Microsoft.Extensions.Logging;
 using Restaurants.Domain.Entities;
 using Restaurants.Domain.Exceptions;
 using Restaurants.Domain.Repositories;
-using Restaurants.Infrastructure.Authorization;
-using Restaurants.Infrastructure.Authorization.Services;
+using Restaurants.Domain.Constants;
+using Restaurants.Application.Common;
 
 namespace Restaurants.Application.Restaurants.Commands.UpdateRestaurant
 {

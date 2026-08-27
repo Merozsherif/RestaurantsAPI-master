@@ -1,41 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.Extensions.Logging;
-using Restaurants.Application.Users;
-using Restaurants.Domain.Contants;
+﻿using Microsoft.AspNetCore.Http;
+using Restaurants.Application.Common;
+using Restaurants.Domain.Constants;
 using Restaurants.Domain.Entities;
 
 namespace Restaurants.Infrastructure.Authorization.Services
 {
-    public class RestaurantAuthorizationService(ILogger<RestaurantAuthorizationService> logger,
-        IUserContext userContext) : IRestaurantAuthorizationService
+    public class RestaurantAuthorizationService(IHttpContextAccessor httpContextAccessor) : IRestaurantAuthorizationService
     {
-        public bool Authorize(Restaurant restaurant, ResourceOperation resourceoperation)
+        public bool Authorize(Restaurant restaurant, ResourceOperation resourceOperation)
         {
-            var user = userContext.GetCurrentUser();
-            logger.LogInformation("Authorizing user {UserEmail} to{Operation} on restaurant {RestaurantName}",
-                user.Email, resourceoperation, restaurant.Name);
-            if (resourceoperation == ResourceOperation.Read || resourceoperation == ResourceOperation.Create)
+            var user = httpContextAccessor.HttpContext?.User;
+            if (user == null || user.Identity == null || !user.Identity.IsAuthenticated)
             {
-                logger.LogInformation("Create/read operations - Sucessful authorization");
+                return false;
+            }
+            if (resourceOperation == ResourceOperation.Create || resourceOperation == ResourceOperation.Read)
+            {
                 return true;
             }
-            if (resourceoperation == ResourceOperation.Delete && user.IsInRole(UserRoles.Admin))
-            {
-                logger.LogInformation("Admin user , delete operation - Sucessful authorization");
-                return true;
-            }
-           if ((resourceoperation == ResourceOperation.Delete || resourceoperation == ResourceOperation.Update)
-                 && restaurant.OwnerId == user.Id)
-           {
-              logger.LogInformation("Restaurant owner - Successful authorization");
-              return true;
-           }
-            return false;
-
+            var userId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            var isOwner = restaurant.OwnerId == userId;
+            var isAdmin = user.IsInRole("Admin");
+            return isOwner || isAdmin;
         }
     }
 }
